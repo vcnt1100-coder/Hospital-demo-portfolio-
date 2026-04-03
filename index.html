@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A Hospital | Excellence in Advanced Healthcare & Medical Services</title>
+    <meta name="description" content="A Hospital is a leading healthcare institution offering world-class medical services, emergency care, specialized surgeries, and patient-centered treatments. Discover our portfolio of excellence.">
+    <meta name="keywords" content="hospital, healthcare, medical services, emergency care, cardiology, neurology, best hospital, doctors, patient care, advanced surgery">
+    <meta name="author" content="A Hospital">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <link rel="canonical" href="https://www.ahospital.com">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="A Hospital – Where Compassion Meets Innovation">
+    <meta property="og:description" content="Leading multi-specialty hospital with state-of-the-art facilities, expert doctors, and a legacy of healing. Your health, our mission.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1200&h=630&fit=crop">
+    <meta property="og:url" content="https://www.ahospital.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A5C8E">
+    <!-- Structured Data (Schema.org) for Hospital -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Hospital",
+      "name": "A Hospital",
+      "alternateName": "A Hospital - Center of Medical Excellence",
+      "url": "https://www.ahospital.com",
+      "logo": "https://www.ahospital.com/logo.png",
+      "image": "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&h=600&fit=crop",
+      "description": "A Hospital provides world-class healthcare, 24/7 emergency, advanced surgeries, and personalized patient care.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "123 Healing Blvd, Medical District",
+        "addressLocality": "Metropolis",
+        "addressRegion": "NY",
+        "postalCode": "10001",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-800-123-4567",
+        "contactType": "emergency",
+        "availableLanguage": ["English", "Spanish"]
+      },
+      "sameAs": [
+        "https://www.facebook.com/ahospital",
+        "https://www.instagram.com/ahospital",
+        "https://www.linkedin.com/company/ahospital"
+      ]
+    }
+    </script>
+    <!-- Preconnect for external resources (performance) -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://images.unsplash.com">
+    <!-- Font Awesome 6 (lightweight, cached) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+            background-color: #ffffff;
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Container & utility */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-subhead {
+            font-size: 1.125rem;
+            color: #4a627a;
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #0A5C8E;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #0A5C8E;
+            color: #0A5C8E;
+        }
+
+        .btn-outline:hover {
+            background: #0A5C8E;
+            color: white;
+        }
+
+        .btn:hover {
+            background-color: #07456b;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Header / Nav */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(0px);
+            background: rgba(255,255,255,0.96);
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .logo h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            background: linear-gradient(135deg, #0A5C8E, #2C9A7A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #2C9A7A;
+            display: block;
+            line-height: 1.2;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e2a3e;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #0A5C8E;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #0A5C8E;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(120deg, #f0f9ff 0%, #e9f4f8 100%);
+            padding: 4rem 0 5rem 0;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 32px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+            object-fit: cover;
+        }
+        .hero-badge {
+            background: #2C9A7A20;
+            color: #1e6f5c;
+            border-radius: 60px;
+            padding: 6px 16px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .stat {
+            font-weight: 700;
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            color: #0A5C8E;
+        }
+
+        /* Cards grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .service-card, .doctor-card, .portfolio-card, .testimonial-card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.3s;
+            padding: 1.5rem;
+            border: 1px solid #eef2f6;
+        }
+        .service-card:hover, .doctor-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 36px -12px rgba(0,0,0,0.12);
+        }
+        .card-icon {
+            font-size: 2.8rem;
+            color: #0A5C8E;
+            margin-bottom: 1rem;
+        }
+        .doctor-card img, .portfolio-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+        .doctor-card h3, .portfolio-card h3 {
+            margin: 0.5rem 0 0.25rem;
+        }
+        .badge-specialty {
+            color: #2C9A7A;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Portfolio section (achievements & facilities) */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .testimonial-card {
+            text-align: center;
+            background: #fafcff;
+        }
+        .testimonial-card i {
+            font-size: 2rem;
+            color: #bcd9e6;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f6;
+        }
+        .contact-info i {
+            width: 40px;
+            color: #0A5C8E;
+            font-size: 1.4rem;
+        }
+        .contact-info p {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            font-family: inherit;
+            margin-bottom: 1rem;
+            transition: 0.2s;
+        }
+        form textarea {
+            border-radius: 28px;
+            resize: vertical;
+        }
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: #0A5C8E;
+            box-shadow: 0 0 0 3px #0A5C8E20;
+        }
+        .footer {
+            background: #0A2A38;
+            color: #eef2f6;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+        .footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            font-size: 1.4rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .mobile-menu {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                background: white;
+                width: 80%;
+                height: calc(100vh - 75px);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 4px 8px 20px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+                gap: 1.8rem;
+                z-index: 99;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .hero-grid {
+                flex-direction: column-reverse;
+            }
+            .hero-stats {
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .container {
+                padding: 0 20px;
+            }
+            .btn {
+                padding: 10px 20px;
+            }
+        }
+
+        img, iframe {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* lazy load fade in */
+        img[loading="lazy"] {
+            background: #f1f5f9;
+        }
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h2><i class="fas fa-hospital-user" style="color:#0A5C8E;"></i> A Hospital</h2>
+                    <span>Excellence in Care</span>
+                </div>
+                <div class="mobile-menu" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#doctors" class="nav-link">Doctors</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="hero-badge"><i class="fas fa-heartbeat"></i> 40+ Years of Trust</span>
+                    <h1>Your Health, <br>Our Highest Priority</h1>
+                    <p style="font-size: 1.2rem; margin: 1.5rem 0; color: #2d3e50;">A Hospital combines cutting-edge medical technology with compassionate care. We deliver excellence across 30+ specialties.</p>
+                    <div class="hero-stats">
+                        <div class="stat"><span class="stat-number">250K+</span><br>Happy Patients</div>
+                        <div class="stat"><span class="stat-number">120+</span><br>Expert Doctors</div>
+                        <div class="stat"><span class="stat-number">98%</span><br>Success Rate</div>
+                    </div>
+                    <a href="#contact" class="btn"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+                    <a href="#portfolio" class="btn btn-outline" style="margin-left: 1rem;"><i class="fas fa-award"></i> Our Achievements</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=650&h=450&fit=crop" alt="A Hospital modern building and advanced medical environment" loading="eager" width="550" height="450">
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" style="padding: 4rem 0;">
+            <div class="container">
+                <div style="text-align: center; max-width: 850px; margin: 0 auto;">
+                    <h2>World-Class Healthcare Portfolio</h2>
+                    <div class="section-subhead">A Hospital is a globally recognized institution known for medical breakthroughs, patient-first approach, and advanced infrastructure.</div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+                    <div style="flex: 1; min-width: 260px;">
+                        <i class="fas fa-flask" style="font-size: 2.5rem; color:#0A5C8E;"></i>
+                        <h3 style="margin: 1rem 0 0.5rem;">Research & Innovation</h3>
+                        <p>Pioneering clinical trials, robotic surgeries, and AI-driven diagnostics that redefine patient outcomes.</p>
+                    </div>
+                    <div style="flex: 1; min-width: 260px;">
+                        <i class="fas fa-hand-holding-heart" style="font-size: 2.5rem; color:#0A5C8E;"></i>
+                        <h3 style="margin: 1rem 0 0.5rem;">Holistic Care</h3>
+                        <p>From preventive wellness to complex rehabilitation, we support complete mind-body healing.</p>
+                    </div>
+                    <div style="flex: 1; min-width: 260px;">
+                        <i class="fas fa-microscope" style="font-size: 2.5rem; color:#0A5C8E;"></i>
+                        <h3 style="margin: 1rem 0 0.5rem;">Accredited Excellence</h3>
+                        <p>NABH & JCI accredited, ensuring international safety and quality standards.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" style="background: #F9FBFD; padding: 4rem 0;">
+            <div class="container">
+                <div style="text-align: center;">
+                    <h2>Comprehensive Medical Services</h2>
+                    <div class="section-subhead">Specialized departments delivering precision medicine and rapid recovery.</div>
+                </div>
+                <div class="cards-grid">
+                    <div class="service-card"><div class="card-icon"><i class="fas fa-heartbeat"></i></div><h3>Cardiology</h3><p>Advanced cardiac care, interventional procedures, and preventive heart health programs.</p></div>
+                    <div class="service-card"><div class="card-icon"><i class="fas fa-brain"></i></div><h3>Neurology</h3><p>Stroke management, neuro surgeries, and rehabilitation for neurological disorders.</p></div>
+                    <div class="service-card"><div class="card-icon"><i class="fas fa-bone"></i></div><h3>Orthopedics</h3><p>Joint replacement, sports medicine, and minimally invasive spine surgery.</p></div>
+                    <div class="service-card"><div class="card-icon"><i class="fas fa-female"></i></div><h3>Maternity & Child</h3><p>High-risk pregnancy care, NICU, and pediatric excellence.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section id="doctors" style="padding: 4rem 0;">
+            <div class="container">
+                <div style="text-align: center;">
+                    <h2>Meet Our Medical Experts</h2>
+                    <div class="section-subhead">Renowned specialists committed to compassionate, evidence-based medicine.</div>
+                </div>
+                <div class="cards-grid">
+                    <div class="doctor-card"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=300&fit=crop" alt="Dr. Sarah Johnson, Chief Cardiologist" loading="lazy"><h3>Dr. Sarah Johnson</h3><p class="badge-specialty">Chief Cardiologist</p><p>20+ years experience, pioneer in robotic cardiac surgeries.</p></div>
+                    <div class="doctor-card"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=300&fit=crop" alt="Dr. Michael Lee, Neurosurgeon" loading="lazy"><h3>Dr. Michael Lee</h3><p class="badge-specialty">Senior Neurosurgeon</p><p>Internationally recognized for minimally invasive brain surgery.</p></div>
+                    <div class="doctor-card"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=300&fit=crop" alt="Dr. Emily Davis, Orthopedic Surgeon" loading="lazy"><h3>Dr. Emily Davis</h3><p class="badge-specialty">Orthopedic Surgeon</p><p>Specialist in sports injuries & joint replacement.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section (Hospital Milestones & Facilities) -->
+        <section id="portfolio" style="background: #F9FBFD; padding: 4rem 0;">
+            <div class="container">
+                <div style="text-align: center;">
+                    <h2>Our Portfolio of Excellence</h2>
+                    <div class="section-subhead">Innovative facilities & record-breaking achievements that set benchmarks.</div>
+                </div>
+                <div class="portfolio-grid">
+                    <div class="portfolio-card"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=500&h=280&fit=crop" alt="Robotic Surgery Suite" loading="lazy"><h3>Da Vinci Robotic Suite</h3><p>Precision robotic surgeries with faster recovery & minimal scarring.</p></div>
+                    <div class="portfolio-card"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500&h=280&fit=crop" alt="Advanced ICU" loading="lazy"><h3>Critical Care Complex</h3><p>108 ICU beds with AI monitoring and 24/7 intensivist support.</p></div>
+                    <div class="portfolio-card"><img src="https://images.unsplash.com/photo-1584466977773-e625c37cdd50?w=500&h=280&fit=crop" alt="Medical Achievements" loading="lazy"><h3>5000+ Successful Transplants</h3><p>Kidney, liver & heart transplant center with 98% success rate.</p></div>
+                    <div class="portfolio-card"><img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=500&h=280&fit=crop" alt="Wellness Center" loading="lazy"><h3>Integrated Wellness Hub</h3><p>Preventive health checks, rehabilitation, and lifestyle medicine.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" style="padding: 4rem 0;">
+            <div class="container">
+                <div style="text-align: center;">
+                    <h2>Patient Stories</h2>
+                    <div class="section-subhead">Hear from those who entrusted us with their health journey.</div>
+                </div>
+                <div class="cards-grid">
+                    <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>"The care I received at A Hospital was exceptional. From the skilled surgeons to the empathetic nurses, every step was seamless. Forever grateful."</p><h4>— Robert Mitchell</h4><i class="fas fa-star" style="color:#F4B942;"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>"World-class infrastructure and the most advanced treatments. My cardiac surgery was a lifesaver, and the follow-up care was excellent. Highly recommended."</p><h4>— Linda Garcia</h4><i class="fas fa-star" style="color:#F4B942;"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="testimonial-card"><i class="fas fa-quote-left"></i><p>"The pediatric team went above and beyond for my child. The hospital’s cleanliness and protocols gave us total confidence. A true center of healing."</p><h4>— David Chen</h4><i class="fas fa-star" style="color:#F4B942;"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" style="padding: 4rem 0; background: #ffffff;">
+            <div class="container">
+                <div style="text-align: center;">
+                    <h2>Get In Touch</h2>
+                    <div class="section-subhead">Schedule an appointment or ask for a second opinion. Our team is here for you 24/7.</div>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3><i class="fas fa-map-marker-alt"></i> Visit Us</h3>
+                        <p>123 Healing Boulevard, Medical District, Metropolis, NY 10001</p>
+                        <p><i class="fas fa-phone-alt"></i> Emergency: +1-800-123-4567</p>
+                        <p><i class="fas fa-envelope"></i> care@ahospital.com</p>
+                        <div class="social-icons">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <form id="appointmentForm">
+                            <input type="text" placeholder="Full Name" id="name" required>
+                            <input type="email" placeholder="Email Address" id="email" required>
+                            <input type="tel" placeholder="Phone Number" id="phone">
+                            <textarea rows="3" placeholder="Your message / Symptoms" id="message"></textarea>
+                            <button type="submit" class="btn" style="width: 100%; justify-content: center;"><i class="fas fa-paper-plane"></i> Send Request</button>
+                        </form>
+                        <p style="font-size: 0.8rem; margin-top: 1rem; text-align: center;">We respect your privacy. Our team will contact you within 2 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+                <div><i class="fas fa-hospital-user"></i> © 2026 A Hospital | Excellence in Healthcare</div>
+                <div><a href="#">Privacy Policy</a> | <a href="#">Accessibility</a> | <a href="#">Sitemap</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        // Active link highlight on scroll (simple)
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        // Contact form handler (SEO friendly + alert)
+        const form = document.getElementById('appointmentForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            if (!name || !email) {
+                alert('Please provide your name and email address.');
+                return;
+            }
+            alert(`Thank you ${name}, your appointment request has been received. Our patient care team will reach out shortly.`);
+            form.reset();
+        });
+        // Performance: lazy images already set, no external heavy libraries
+        // Add smooth scroll for all internal anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === "#" || targetId === "") return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
